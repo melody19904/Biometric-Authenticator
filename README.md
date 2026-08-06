@@ -26,5 +26,22 @@ Once you have new data, package it up and commit it:
 Send your saved work back to the master repository for the rest of the team:
 > `git push origin main`
 
+## 📂 Folder Structure
+
+To keep this project organized and academic, please put your files in the correct directories. Do not dump files in the root folder!
+
+* 📁 `data/` - All raw keystroke logs and `.csv` datasets go here.
+* 📁 `src/` - All Python source code (like `collector.py` and the math engine) goes here.
+* 📁 `notebooks/` - Jupyter Notebooks (`.ipynb`) used for data cleaning and Scikit-Learn training.
+* 📁 `docs/` - Research papers, PDFs, literature reviews, and our final project report.
+* 📁 `visualizations/` - Saved graphs (Accuracy curves, Confusion Matrices) for the PPT.
+
+---
+
+## 🚀 Collaboration Rules
+
+For this project, **all approved collaborators have direct push access to the `main` branch.** 
+
+You do not need to create separate branches or submit Pull Requests. Just use the standard `git pull`, `git commit`, and `git push` loop to upload your data directly to `main`. If you hit a merge conflict, check the Troubleshooting section below.
 ---
 ⚠️ **Important Rule:** Never commit junk files, virtual environments, or `.pyc` files. Keep the repository clean!
