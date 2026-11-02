@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mini Project Review 2 — Keystroke Dynamics (GCET)</title>
+<style>
+:root{--bg:#e8ebf0;--r:#c00000;--b:#1f6fb5;--p:#7b3f9e;--g:#1e8449;--ink:#1a1a1a;--m:#555;--ln:#dcdcdc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0d12;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0d12;color-scheme:dark}
+html,body{height:100%;margin:0;background:var(--bg);overflow:hidden;font-family:Cambria,"Times New Roman",Georgia,serif}
+#st{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center}
+.s{display:none;position:absolute;inset:0;background:#fff;color:var(--ink);overflow:hidden}
+.s.on{display:block}
+.hd{height:70px;border-top:5px solid var(--r);border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:12px;padding:0 20px}
+.hd img{width:56px;height:56px;border-radius:50%}
+.hd b{display:block;color:var(--r);font-size:23px}.hd span{font-size:13px;color:var(--m);font-family:Calibri,Arial,sans-serif}
+.ft{position:absolute;left:0;right:0;bottom:0;height:32px;background:var(--r);color:#fff;font:700 12px Calibri,Arial,sans-serif;display:flex;align-items:center;justify-content:center}
+.ft i{position:absolute;right:20px;font-style:normal;font-weight:400}
+.bd{position:absolute;left:36px;right:36px;top:88px;bottom:46px}
+h2{margin:0 0 14px;font-size:30px;border-left:6px solid var(--r);padding-left:10px;line-height:1.1}
+.row{display:flex;gap:14px}.col{flex:1}
+.cd{background:#fff;border:1px solid var(--ln);border-radius:8px;box-shadow:0 2px 6px #0002;padding:12px 14px}
+.cd h3{margin:0 0 6px;font-size:19px;color:var(--r)}
+p,li{font-size:16.5px;line-height:1.38;margin:0 0 6px}
+ul{margin:0;padding-left:18px}
+.ref{font:700 .78em Calibri,Arial,sans-serif;color:var(--r)}
+.n{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--r);color:#fff;font:700 15px Calibri,Arial,sans-serif;align-items:center;justify-content:center;flex:none}
+.top{border-top:5px solid var(--r)}.t2{border-top-color:var(--b)}.t3{border-top-color:var(--p)}.t4{border-top-color:var(--g)}
+.f{font-family:"Cambria Math",Cambria,serif;font-style:italic;color:#222;font-size:17px;line-height:1.5}
+.sm{font-size:13.5px;color:var(--m)}
+.tag{background:#fdeaea;border-left:5px solid var(--r);padding:8px 12px;font-size:15.5px;margin-top:10px;border-radius:0 6px 6px 0}
+.code{background:#1e1e1e;color:#e6e6e6;font:13px/1.45 Consolas,"Courier New",monospace;border-radius:6px;padding:10px;white-space:pre;overflow:hidden}
+.code b{color:#7ec7ff;font-weight:400}
+.arrow{align-self:center;color:var(--r);font-size:24px}
+.big{font:700 38px Calibri,Arial,sans-serif;color:var(--r);line-height:1}
+table{border-collapse:collapse;width:100%}td{padding:5px 8px;font-size:15.5px;vertical-align:top;border-bottom:1px solid var(--ln)}
+.nv{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(4px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;z-index:9}
+.nv button{border:1px solid #888;background:#fff;color:#111;border-radius:16px;padding:3px 14px;font-size:14px;cursor:pointer}
+</style></head><body>
+<div id="st">
+<section class="s on" id="s1"><div class="bd">
+<p style="text-align:center;font-weight:700;color:#444;margin:6px 0 14px">Mini Project Review 2 — 2026-27</p>
+<div style="background:var(--r);color:#fff;border-radius:10px;text-align:center;padding:26px 30px;box-shadow:0 3px 8px #0003"><div style="font-size:40px;font-weight:700;line-height:1.2">Edge-Transpiled Behavioral Biometric User Authentication Using Keystroke Dynamics and Fuzzy Score-Level Fusion</div></div>
+<p style="text-align:center;margin:14px 0 20px;font-size:15px">Department of CSE (Artificial Intelligence &amp; Machine Learning) &nbsp;|&nbsp; B.Tech 5th Semester</p>
+<div class="row"><div class="cd col"><h3>Team Members</h3><table><tr><td>Nischay Tilwani</td><td>2400971530075</td></tr><tr><td>Kashish</td><td>2400971530050</td></tr><tr><td>Manshi Maurya</td><td>2400971530060</td></tr><tr><td>Vishwajeet Kumar</td><td>2400971530143</td></tr></table></div>
+<div class="cd col"><h3>Project Guide / Mentor</h3><p style="margin-top:18px">Ashutosh Verma<br>Assistant Professor<br>GCET, Greater Noida</p></div></div></div></section>
+
+<section class="s" id="s2"><div class="bd"><h2>Table of Contents</h2>
+<div class="row" style="margin-top:30px"><div class="col">
+<p style="font-size:21px;margin-bottom:22px"><span class="n">1</span>&nbsp; Introduction &amp; Motivation</p><p style="font-size:21px;margin-bottom:22px"><span class="n">2</span>&nbsp; Literature Survey</p><p style="font-size:21px;margin-bottom:22px"><span class="n">3</span>&nbsp; Problem Statement &amp; Objectives</p><p style="font-size:21px;margin-bottom:22px"><span class="n">4</span>&nbsp; Proposed Methodology &amp; System Architecture</p><p style="font-size:21px"><span class="n">5</span>&nbsp; Mathematical Formulation</p></div>
+<div class="col"><p style="font-size:21px;margin-bottom:22px"><span class="n">6</span>&nbsp; Implementation &amp; Code Snippets</p><p style="font-size:21px;margin-bottom:22px"><span class="n">7</span>&nbsp; Tools &amp; Technology Used</p><p style="font-size:21px;margin-bottom:22px"><span class="n">8</span>&nbsp; Results, Impacts &amp; Benefits</p><p style="font-size:21px"><span class="n">9</span>&nbsp; References (APA Format)</p></div></div></div></section>
+
+<section class="s" id="s3"><div class="bd"><h2>Introduction &amp; Motivation</h2>
+<div class="row"><div class="cd col top"><h3>Introduction</h3>
+<p>Authentication verifies a user’s identity before granting access. Passwords check only what a user <i>knows</i>. Keystroke dynamics is a behavioral biometric that measures the rhythm of typing — key hold times and the gaps between keys — and needs only software, no extra hardware<span class="ref">[1]</span>.</p>
+<p>In Review 1 we built a hybrid Mahalanobis–Manhattan nearest-neighbor authenticator. In Review 2 we fuse it with two fuzzy detectors and export the trained model as a tiny C header that runs natively on the device.</p></div>
+<div class="cd col top"><h3>Motivation</h3><ul>
+<li>A stolen password gives full access; nothing checks <i>who</i> is typing it<span class="ref">[4]</span></li>
+<li>Typing rhythm is habitual and hard to copy even when the password is known<span class="ref">[1][4]</span></li>
+<li>Human typing drifts with stress, tiredness and keyboard — hard thresholds reject real users<span class="ref">[1]</span></li>
+<li>Edge devices need a model with no heavy ML library</li></ul></div></div>
+<div class="tag"><b>From “What You Know” → “How You Behave”</b> — identity from the unique rhythm of typing, decided on the device itself.</div></div></section>
+
+<section class="s" id="s4"><div class="bd"><h2>Literature Survey</h2>
+<table>
+<tr><td><span class="n">1</span></td><td><b>Zhong, Deng &amp; Jain (2012).</b> Nearest neighbor with Φ = S<sup>−1/2</sup>, L1 distance and training-outlier removal gives EER 0.084 on the CMU data.</td><td class="sm">Model 1, cleaning</td></tr>
+<tr><td><span class="n">2</span></td><td><b>Killourhy &amp; Maxion (2009).</b> Benchmarked 14 detectors on 51 subjects × 400 samples; best prior was scaled Manhattan at 0.096.</td><td class="sm">Evaluation protocol</td></tr>
+<tr><td><span class="n">3</span></td><td><b>Monrose &amp; Rubin (2000).</b> Used mean and variance of digraph timings to identify users, with 92% correct identification on 63 users.</td><td class="sm">Foundation</td></tr>
+<tr><td><span class="n">4</span></td><td><b>Krishnamoorthy et al. (2018).</b> Passcode <i>.tie5Roanl</i> mixes capitals, lowercase and digits; defines DU, UD, DD, UU latencies; describes a distance-to-median detector.</td><td class="sm">Features, Model 2</td></tr>
+<tr><td><span class="n">5</span></td><td><b>Haider, Abbas &amp; Zaidi (2000).</b> Multi-technique approach that includes fuzzy logic for keystroke identification.</td><td class="sm">Model 3, fusion</td></tr>
+<tr><td><span class="n">6</span></td><td><b>Kang, Hwang &amp; Cho (2007).</b> Continual retraining keeps a keystroke authenticator current as typing changes.</td><td class="sm">Profile update</td></tr>
+<tr><td><span class="n">7</span></td><td><b>Antal &amp; Szabó (2015).</b> Compares one-class and two-class classifiers for keystroke authentication on mobile devices.</td><td class="sm">One-class framing</td></tr></table></div></section>
+
+<section class="s" id="s5"><div class="bd"><h2>Problem Statement &amp; Objectives</h2>
+<div class="row"><div class="cd col top" style="flex:.8"><h3>Problem Statement</h3><p>Password systems verify only a static credential and cannot tell a legitimate user from an imposter who holds the password. Existing high-accuracy keystroke classifiers rely on one distance metric and run server-side. There is a need for a lightweight, mathematically transparent authenticator that tolerates natural typing variation and can run on low-resource hardware<span class="ref">[1][4]</span>.</p></div>
+<div class="col"><table>
+<tr><td><span class="n">1</span></td><td>Capture keydown/keyup times of <i>.tie5Roanl</i>, 30 enrolment attempts<span class="ref">[4]</span></td></tr>
+<tr><td><span class="n">2</span></td><td>Extract Dwell + 3 flight times; remove outliers (trimmed median ± kσ)<span class="ref">[1]</span></td></tr>
+<tr><td><span class="n">3</span></td><td>Implement hybrid Mahalanobis–Manhattan 1-NN, trained on genuine data only<span class="ref">[1][7]</span></td></tr>
+<tr><td><span class="n">4</span></td><td>Add distance-to-median and Cauchy fuzzy models; fuse scores by averaging<span class="ref">[4][5]</span></td></tr>
+<tr><td><span class="n">5</span></td><td>Transpile trained weights to a C header and authenticate natively with no dependencies</td></tr>
+<tr><td><span class="n">6</span></td><td>Benchmark on CMU data against EER 0.084<span class="ref">[1]</span> and 0.096<span class="ref">[2]</span></td></tr></table></div></div></div></section>
+
+<section class="s" id="s6"><div class="bd"><h2>Proposed Methodology — System Architecture</h2>
+<div class="row">
+<div class="cd col top"><h3>1 · Data Acquisition</h3><p class="sm">collect_data.py · Windows API timers</p><ul><li>keydown / keyup events</li><li>30 enrolment attempts</li><li>Backspace attempts discarded</li></ul></div><div class="arrow">➜</div>
+<div class="cd col top t2"><h3 style="color:var(--b)">2 · Cleaning &amp; Features</h3><p class="sm">train_and_transpile.py</p><ul><li>Vector: Dwell, UD, DD, UU<span class="ref">[4]</span></li><li>Trim p = 5 %, keep median ± kσ<span class="ref">[1]</span></li><li>26 of 30 vectors retained</li></ul></div><div class="arrow">➜</div>
+<div class="cd col top t3"><h3 style="color:var(--p)">3 · Math Engine</h3><p class="sm">3 fuzzy models, Python offline</p><ul><li>M1 Φ = S<sup>−1/2</sup> + L1 1-NN<span class="ref">[1]</span></li><li>M2 distance-to-median<span class="ref">[4]</span></li><li>M3 Cauchy fuzzy<span class="ref">[5]</span></li></ul></div><div class="arrow">➜</div>
+<div class="cd col top t4"><h3 style="color:var(--g)">4 · Edge Decision</h3><p class="sm">edge_auth.exe · C, on device</p><ul><li>μ = mean(μ₁, μ₂, μ₃)</li><li>μ ≥ 0.50 → GRANT, else DENY</li><li>Genuine logins can retrain<span class="ref">[6]</span></li></ul></div></div>
+<div class="row" style="margin-top:14px"><div class="cd col" style="background:#fdeaea"><b>Offline (Python):</b> covariance, Φ, leave-one-out thresholds → <b>biometric_weights.h</b> (2,573 bytes: 4×4 Φ, 26 templates, medians, means, σ, thresholds)</div><div class="cd col" style="background:#eaf3fb"><b>On device (C):</b> 1×4 · 4×4 transform (16 multiplications), L1 search over 26 templates, three fuzzy scores, average</div></div></div></section>
+
+<section class="s" id="s7"><div class="bd"><h2>Mathematical Formulation</h2>
+<div class="row" style="margin-bottom:12px"><div class="cd col top"><h3>1 · Dwell &amp; Flight Times<span class="ref">[4]</span></h3><p class="f">DU = T<sub>rel</sub> − T<sub>press</sub><br>UD = T<sub>press</sub>(k₂) − T<sub>rel</sub>(k₁)<br>DD, UU: press–press, release–release</p></div>
+<div class="cd col top t2"><h3 style="color:var(--b)">2 · Whitening<span class="ref">[1]</span></h3><p class="f">S = cov(X), Φ = S<sup>−1/2</sup><br>x′ = Φx</p><p class="sm">Decorrelates features, equalises scale.</p></div>
+<div class="cd col top t3"><h3 style="color:var(--p)">3 · Model 1: Hybrid L1<span class="ref">[1]</span></h3><p class="f">d = min<sub>i</sub> ‖Φ(x − y<sub>i</sub>)‖₁<br>μ₁ = e<sup>−ln2·d/τ₁</sup></p></div></div>
+<div class="row"><div class="cd col top t4"><h3 style="color:var(--g)">4 · Model 2: Distance-to-Median<span class="ref">[4]</span></h3><p class="f">d₂ = mean<sub>j</sub> |x<sub>j</sub> − med<sub>j</sub>| / σ<sub>j</sub><br>μ₂ = e<sup>−ln2·d₂/τ₂</sup></p></div>
+<div class="cd col top"><h3>5 · Model 3: Cauchy Fuzzy<span class="ref">[5]</span></h3><p class="f">z = (x − mean) / (2σ)<br>μ₃ = mean<sub>j</sub> 1 / (1 + z<sub>j</sub>²)</p></div>
+<div class="cd col top t2"><h3 style="color:var(--b)">6 · Fusion &amp; Threshold</h3><p class="f">μ = (μ₁+μ₂+μ₃)/3 ≥ 0.5 → GRANT<br>τ₁ = 1.25 · max(leave-one-out d)</p></div></div>
+<div class="tag">ln 2 scaling makes a distance exactly at its threshold score 0.5. L1 error grows linearly, so one long pause does not dominate<span class="ref">[1]</span>.</div></div></section>
+
+<section class="s" id="s8"><div class="bd"><h2>Implementation — Key Code Snippets</h2>
+<div class="row"><div class="col"><p><b>1 · Python — outlier removal</b><span class="ref">[1]</span></p><div class="code">lo,hi = np.percentile(v,5), np.percentile(v,95)
+t   = v[(v>=lo)&(v<=hi)]
+med, sd = np.median(t), np.std(t)
+keep &amp;= (v>=med-k*sd)&amp;(v<=med+k*sd)</div></div>
+<div class="col"><p><b>2 · Python — Φ and threshold</b><span class="ref">[1]</span></p><div class="code">phi = fractional_matrix_power(S,-0.5)
+T   = clean @ phi
+# leave-one-out nearest L1 distances
+tau = max(loo) * 1.25</div></div></div>
+<p style="margin-top:12px"><b>3 · C — on-device inference</b> (edge_auth.c)</p>
+<div class="code">for (i=0; i&lt;NUM_TEMPLATES; i++) { d=0; for (j=0; j&lt;4; j++) d += fabsf(TRANS_TEMPLATES[i][j]-tx[j]); if (d&lt;m) m=d; }
+mu1   = expf(-0.69314718f * m / TAU_HYBRID);
+fused = (mu1 + mu2 + mu3) / 3.0f;   <b>/* GRANT if fused &gt;= 0.5 */</b></div>
+<div class="tag">✓ Python + NumPy/SciPy for training only &nbsp;·&nbsp; C with no libraries on device &nbsp;·&nbsp; Custom-collected enrolment data (not Kaggle)</div></div></section>
+
+<section class="s" id="s9"><div class="bd"><h2>Tools &amp; Technology Used</h2>
+<div class="row"><div class="cd col top"><h3>⚙ Training (Python)</h3><ul><li>Python 3, NumPy, SciPy</li><li>scipy.linalg.fractional_matrix_power</li><li>Matplotlib for result plots</li><li>Google Colab for experiments</li></ul></div>
+<div class="cd col top t2"><h3 style="color:var(--b)">⌨ Edge (C)</h3><ul><li>GCC, static header biometric_weights.h</li><li>QueryPerformanceCounter + GetAsyncKeyState for live key timing</li><li>CLI run in Windows PowerShell</li></ul></div></div>
+<div class="row" style="margin-top:14px"><div class="cd col top t3"><h3 style="color:var(--p)">📁 Data Layer</h3><ul><li>Custom 30-attempt enrolment set (JSON/array)</li><li>CMU keystroke benchmark for evaluation<span class="ref">[2]</span></li><li>No Kaggle or pre-built datasets for enrolment</li></ul></div>
+<div class="cd col top t4"><h3 style="color:var(--g)">🔧 Dev &amp; Collaboration</h3><ul><li>Git and GitHub repository</li><li>PowerShell build/run script</li><li>React UI for event capture (team module)</li></ul></div></div></div></section>
+
+<section class="s" id="s10"><div class="bd"><h2>Results &amp; Evaluation</h2>
+<div class="row" style="margin-bottom:12px"><div class="cd col" style="text-align:center"><div class="big">0.084</div><p class="sm">EER target, from literature<span class="ref">[1]</span></p></div><div class="cd col" style="text-align:center"><div class="big">0.405</div><p class="sm">ZMFAR, same method<span class="ref">[1]</span></p></div><div class="cd col" style="text-align:center"><div class="big">TBD</div><p class="sm">FAR — our CMU run</p></div><div class="cd col" style="text-align:center"><div class="big">TBD</div><p class="sm">FRR — our CMU run</p></div></div>
+<div class="row"><div class="cd col"><p><b>EER comparison (lower is better)</b> — published<span class="ref">[1][2]</span></p><svg id="c1" viewBox="0 0 440 250" width="100%"></svg></div>
+<div class="cd col"><p><b>Our fuzzy fusion — demo attempts</b> (Python = C output)</p><svg id="c2" viewBox="0 0 440 255" width="100%"></svg></div></div>
+<div class="tag"><b>Status:</b> the right-hand chart is a 3-attempt demonstration (genuine and fatigued pass, imposter denied). Our own EER, FAR and FRR will be measured on the CMU protocol: first 200 train, 200 genuine + 250 imposter test<span class="ref">[1][2]</span>.</div></div></section>
+
+<section class="s" id="s11"><div class="bd"><h2>Impacts &amp; Benefits</h2>
+<div class="row"><div class="cd col top"><h3>⚡ Edge-Ready</h3><p>Whole model is 2.5 KB; inference is 16 multiplications and a short loop, with no ML library.</p></div>
+<div class="cd col top t2"><h3 style="color:var(--b)">📈 Adaptive Learning</h3><p>Genuine logins can be appended and the profile recalibrated, so it keeps up with changing typing<span class="ref">[6]</span>.</p></div>
+<div class="cd col top t3"><h3 style="color:var(--p)">🔎 Transparent</h3><p>Every step — covariance, L1 distance, fuzzy score — is explainable. No black box.</p></div></div>
+<div class="row" style="margin-top:14px"><div class="cd col top t4"><h3 style="color:var(--g)">🛡 Tolerates Drift</h3><p>Fuzzy partial membership: a tired genuine attempt scored 0.70 and still passed in our demo<span class="ref">[1]</span>.</p></div>
+<div class="cd col top"><h3>🔒 One-Class Design</h3><p>Trained on the genuine user only — no imposter data needed at enrolment<span class="ref">[1][7]</span>.</p></div>
+<div class="cd col top t2"><h3 style="color:var(--b)">📁 Own Dataset</h3><p>Enrolment data collected by the team on a controlled passcode.</p></div></div></div></section>
+
+<section class="s" id="s12"><div class="bd"><h2>Future Scope</h2>
+<div class="row"><div class="col">
+<div class="cd" style="margin-bottom:10px"><p><span class="n">1</span>&nbsp; <b>Full CMU Benchmark &amp; Tuned Fusion</b><span class="ref">[2]</span> — report EER/ROC and learn weights instead of equal averaging.</p></div>
+<div class="cd" style="margin-bottom:10px"><p><span class="n">2</span>&nbsp; <b>Free-Text &amp; Continuous Authentication</b><span class="ref">[1]</span> — monitor the whole session, not just login.</p></div>
+<div class="cd"><p><span class="n">3</span>&nbsp; <b>Mobile Implementation</b><span class="ref">[4]</span> — add touch pressure and size features.</p></div></div>
+<div class="col">
+<div class="cd" style="margin-bottom:10px"><p><span class="n">4</span>&nbsp; <b>Microcontroller Deployment</b> — port the C header to a low-power board.</p></div>
+<div class="cd" style="margin-bottom:10px"><p><span class="n">5</span>&nbsp; <b>Secure Template Storage</b> — encrypt and sync profiles across devices.</p></div>
+<div style="background:var(--r);color:#fff;border-radius:8px;padding:14px"><b style="font-size:20px">Looking Ahead</b><p style="color:#fff;margin-top:6px">Each step moves the system toward seamless, low-cost, always-on identity verification.</p></div></div></div></div></section>
+
+<section class="s" id="s13"><div class="bd"><h2>References (APA Format)</h2>
+<table style="font-size:14px">
+<tr><td><span class="n">1</span></td><td>Zhong, Y., Deng, Y., &amp; Jain, A. K. (2012). Keystroke dynamics for user authentication. <i>Proceedings of the IEEE CVPR Workshop on Biometrics</i>. IEEE.</td><td class="sm">Slides 3–8, 10–12</td></tr>
+<tr><td><span class="n">2</span></td><td>Killourhy, K. S., &amp; Maxion, R. A. (2009). Comparing anomaly detectors for keystroke dynamics. <i>Proceedings of the 39th Annual IEEE/IFIP International Conference on Dependable Systems and Networks (DSN)</i>, 125–134. IEEE.</td><td class="sm">Slides 4, 5, 9, 10, 12</td></tr>
+<tr><td><span class="n">3</span></td><td>Monrose, F., &amp; Rubin, A. D. (2000). Keystroke dynamics as a biometric for authentication. <i>Future Generation Computer Systems, 16</i>(4), 351–359. Elsevier.</td><td class="sm">Slide 4</td></tr>
+<tr><td><span class="n">4</span></td><td>Krishnamoorthy, S., Rueda, L., Saad, S., &amp; Elmiligi, H. (2018). Identification of user behavioral biometrics for authentication using keystroke dynamics and machine learning. <i>ICBEA ’18</i>. ACM. https://doi.org/10.1145/3230820.3230829</td><td class="sm">Slides 3–7, 11, 12</td></tr>
+<tr><td><span class="n">5</span></td><td>Haider, S., Abbas, A., &amp; Zaidi, A. K. (2000). A multi-technique approach for user identification through keystroke dynamics. <i>IEEE International Conference on Systems, Man and Cybernetics</i>, 1336–1341. IEEE.</td><td class="sm">Slides 4, 5, 6, 7</td></tr>
+<tr><td><span class="n">6</span></td><td>Kang, P., Hwang, S., &amp; Cho, S. (2007). Continual retraining of keystroke dynamics based authenticator. <i>Proceedings of the 2nd International Conference on Biometrics (ICB ’07)</i>, 1203–1211. Springer.</td><td class="sm">Slides 4, 6, 11</td></tr>
+<tr><td><span class="n">7</span></td><td>Antal, M., &amp; Szabó, L. Z. (2015). An evaluation of one-class and two-class classification algorithms for keystroke dynamics authentication on mobile devices. <i>20th International Conference on Control Systems and Computer Science</i>, 343–350. IEEE. https://doi.org/10.1109/CSCS.2015.16</td><td class="sm">Slides 4, 5, 11</td></tr></table></div></section>
+
+</div>
+<div class="nv"><button id="pv" aria-label="Previous">◀</button><button id="nx" aria-label="Next">▶</button></div>
+<script>
+(function(){
+var S=[].slice.call(document.querySelectorAll('.s')),i=0,st=document.getElementById('st'),N=S.length;
+S.forEach(function(s,j){var h=document.createElement('div');h.className='hd';h.innerHTML='<img src="data:image/jpeg;base64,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" alt="GCET logo"><div><b>Galgotias College of Engineering and Technology</b><span>Greater Noida, Uttar Pradesh</span></div>';s.insertBefore(h,s.firstChild);var f=document.createElement('div');f.className='ft';f.innerHTML='Department of Artificial Intelligence &amp; Machine Learning, GCET &nbsp;Greater Noida<i>'+(j+1)+'</i>';s.appendChild(f);});
+function fit(){var k=Math.min(innerWidth/1280,(innerHeight-34)/720);st.style.transform='translate(-50%,-50%) scale('+k+')'}
+function go(n,u){i=Math.max(0,Math.min(N-1,n));S.forEach(function(s,j){s.classList.toggle('on',j===i)});if(!u)try{history.replaceState(null,'','#s'+(i+1))}catch(e){}}
+function hh(){var m=/^#s(\d+)$/.exec(location.hash);go(m?+m[1]-1:0,1)}
+pv.onclick=function(){go(i-1)};nx.onclick=function(){go(i+1)};
+addEventListener('keydown',function(e){if(e.key=='ArrowRight'||e.key==' '||e.key=='PageDown')go(i+1);if(e.key=='ArrowLeft'||e.key=='PageUp')go(i-1)});
+addEventListener('resize',fit);addEventListener('hashchange',hh);fit();hh();
+function bars(id,d,w,hgt,col){var h='',x0=34,y0=hgt-34,H=hgt-62,bw=(w-x0-10)/d.length;
+[0,.5,1].forEach(function(v){var y=y0-v*H;h+='<line x1="'+x0+'" x2="'+w+'" y1="'+y+'" y2="'+y+'" stroke="#ddd"/><text x="30" y="'+(y+4)+'" font-size="11" text-anchor="end" fill="#555">'+v+'</text>'});
+d.forEach(function(r,k){var bh=r[1]*H,x=x0+k*bw+bw*.18;h+='<rect x="'+x+'" y="'+(y0-bh)+'" width="'+bw*.64+'" height="'+bh+'" rx="3" fill="'+(r[2]||col)+'"/><text x="'+(x+bw*.32)+'" y="'+(y0-bh-4)+'" font-size="12" text-anchor="middle" fill="#222">'+r[1]+'</text><text x="'+(x+bw*.32)+'" y="'+(y0+15)+'" font-size="11.5" text-anchor="middle" fill="#222">'+r[0]+'</text>'});
+document.getElementById(id).innerHTML=h}
+bars('c1',[['NN+L1+outlier',.084,'#c00000'],['NN+L1',.087,'#1f6fb5'],['Manhattan',.096,'#7b3f9e'],['NN Mahal.',.1,'#1e8449']],440,250,'#c00000');
+var D=[['Genuine',[.70,.86,.94,.83]],['Fatigued',[.71,.70,.69,.70]],['Imposter',[.09,.32,.18,.20]]],C=['#c00000','#1f6fb5','#7b3f9e','#222'],h='',x0=34,y0=216,H=170;
+[0,.5,1].forEach(function(v){var y=y0-v*H;h+='<line x1="'+x0+'" x2="440" y1="'+y+'" y2="'+y+'" stroke="#ddd"/><text x="30" y="'+(y+4)+'" font-size="11" text-anchor="end" fill="#555">'+v+'</text>'});
+D.forEach(function(g,a){g[1].forEach(function(v,b){var x=x0+14+a*134+b*30;h+='<rect x="'+x+'" y="'+(y0-v*H)+'" width="26" height="'+v*H+'" rx="2" fill="'+C[b]+'"/><text x="'+(x+13)+'" y="'+(y0-v*H-3)+'" font-size="9.5" text-anchor="middle">'+v.toFixed(2)+'</text>'});h+='<text x="'+(x0+14+a*134+58)+'" y="'+(y0+15)+'" font-size="12" text-anchor="middle">'+g[0]+'</text>'});
+h+='<line x1="'+x0+'" x2="440" y1="'+(y0-.5*H)+'" y2="'+(y0-.5*H)+'" stroke="#c00000" stroke-dasharray="5 4" stroke-width="2"/><text x="438" y="'+(y0-.5*H-4)+'" font-size="10.5" text-anchor="end" fill="#c00000">pass mark 0.50</text>';
+['M1 Hybrid L1','M2 Median','M3 Cauchy','Fused'].forEach(function(n,b){var lx=40+b*100;h+='<rect x="'+lx+'" y="238" width="10" height="10" fill="'+C[b]+'"/><text x="'+(lx+14)+'" y="247" font-size="11">'+n+'</text>'});
+document.getElementById('c2').innerHTML=h;
+})();
+</script></body></html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keystroke Biometric System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white font-sans p-10">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-3xl font-bold text-teal-400 mb-2">Adaptive Keystroke Biometrics</h1>
+        <p class="text-gray-400 mb-8">Phase 2 Review: Data Acquisition, Math Engine & Live Visualization</p>
+
+        <div class="flex space-x-4 mb-6 border-b border-gray-700 pb-2">
+            <button onclick="showTab('enroll')" class="text-teal-400 hover:text-teal-300 font-bold px-4 py-2 border-b-2 border-teal-400" id="tab-enroll">1. Enrollment</button>
+            <button onclick="showTab('auth')" class="text-gray-400 hover:text-teal-300 font-bold px-4 py-2" id="tab-auth">2. Authentication</button>
+            <button onclick="showTab('visuals')" class="text-gray-400 hover:text-teal-300 font-bold px-4 py-2" id="tab-visuals">3. Live Key-Print</button>
+        </div>
+
+        <!-- ENROLLMENT TAB -->
+        <div id="enroll-section" class="bg-gray-800 p-8 rounded-lg shadow-lg">
+            <h2 class="text-xl font-semibold mb-4">Enroll User Profile</h2>
+            <p class="text-sm text-gray-400 mb-4">Type <span class="font-mono text-teal-300 bg-gray-900 px-2 py-1 rounded">.tie5Roanl</span> <span id="enroll-counter" class="font-bold text-white">30</span> more times to build your baseline covariance matrix.</p>
+            <input type="text" id="enroll-input" autocomplete="off" placeholder="Type password here and press Enter..."
+                class="w-full bg-gray-900 border border-gray-600 rounded p-4 text-xl text-teal-300 focus:outline-none focus:border-teal-500 mb-4">
+            <div id="enroll-status" class="text-sm text-yellow-400 mb-4 h-6"></div>
+            <button onclick="submitEnrollment()" id="enroll-btn" disabled class="bg-teal-600 hover:bg-teal-500 text-white font-bold py-2 px-6 rounded disabled:opacity-50">
+                Train Mathematical Engine
+            </button>
+        </div>
+
+        <!-- AUTHENTICATION TAB -->
+        <div id="auth-section" class="bg-gray-800 p-8 rounded-lg shadow-lg hidden">
+            <h2 class="text-xl font-semibold mb-4">Verify Identity</h2>
+            <p class="text-sm text-gray-400 mb-4">Type <span class="font-mono text-teal-300 bg-gray-900 px-2 py-1 rounded">.tie5Roanl</span> once to test the Manhattan distance threshold.</p>
+            <input type="text" id="auth-input" autocomplete="off" placeholder="Type password and press Enter..."
+                class="w-full bg-gray-900 border border-gray-600 rounded p-4 text-xl text-teal-300 focus:outline-none focus:border-teal-500 mb-4">
+            <div id="auth-status" class="text-lg font-bold h-8"></div>
+        </div>
+
+        <!-- VISUALS TAB -->
+        <div id="visuals-section" class="bg-gray-800 p-8 rounded-lg shadow-lg hidden text-center">
+            <h2 class="text-xl font-semibold mb-4 text-left">Live Biometric Distribution</h2>
+            <p class="text-sm text-gray-400 mb-6 text-left">This graph automatically updates every time the user successfully logs in and the model adapts.</p>
+            <img id="keyprint-graph" src="/api/graph" alt="Awaiting Enrollment..." class="mx-auto rounded-lg shadow-xl bg-gray-900 border border-gray-700 w-full object-cover">
+            <button onclick="refreshGraph()" class="mt-6 bg-gray-700 hover:bg-gray-600 text-white py-2 px-4 rounded text-sm">
+                Refresh Visuals
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const TARGET_PASSWORD = ".tie5Roanl";
+        let rawEvents = [];
+        let attemptCounter = 1;
+        const TARGET_ATTEMPTS = 30;
+
+        function showTab(tabId) {
+            document.getElementById('enroll-section').classList.add('hidden');
+            document.getElementById('auth-section').classList.add('hidden');
+            document.getElementById('visuals-section').classList.add('hidden');
+
+            document.getElementById('tab-enroll').classList.remove('border-b-2', 'border-teal-400', 'text-teal-400');
+            document.getElementById('tab-auth').classList.remove('border-b-2', 'border-teal-400', 'text-teal-400');
+            document.getElementById('tab-visuals').classList.remove('border-b-2', 'border-teal-400', 'text-teal-400');
+
+            document.getElementById(tabId + '-section').classList.remove('hidden');
+            document.getElementById('tab-' + tabId).classList.add('border-b-2', 'border-teal-400', 'text-teal-400');
+            if(tabId === 'visuals') refreshGraph();
+        }
+
+        function refreshGraph() {
+            // Add timestamp to bypass browser image caching
+            document.getElementById('keyprint-graph').src = '/api/graph?' + new Date().getTime();
+        }
+
+        function attachListeners(inputId, isEnrollment) {
+            const inputEl = document.getElementById(inputId);
+            inputEl.addEventListener('keydown', (e) => {
+                if (e.repeat) return;
+                if (e.key === "Enter") {
+                    e.preventDefault();
+                    if (inputEl.value === TARGET_PASSWORD) {
+                        if (isEnrollment) {
+                            attemptCounter++;
+                            document.getElementById('enroll-counter').innerText = Math.max(0, TARGET_ATTEMPTS - attemptCounter + 1);
+                            inputEl.value = "";
+                            if (attemptCounter > TARGET_ATTEMPTS) {
+                                inputEl.disabled = true;
+                                document.getElementById('enroll-btn').disabled = false;
+                                document.getElementById('enroll-status').innerText = "30 attempts collected! Click Train Engine.";
+                            } else {
+                                document.getElementById('enroll-status').innerText = `Attempt ${attemptCounter-1} logged. Keep typing.`;
+                            }
+                        } else {
+                            submitAuthentication();
+                        }
+                    } else {
+                        rawEvents = rawEvents.filter(ev => ev.attempt !== attemptCounter);
+                        inputEl.value = "";
+                        const statusId = isEnrollment ? 'enroll-status' : 'auth-status';
+                        document.getElementById(statusId).innerText = "Typo detected. Attempt discarded. Try again.";
+                        document.getElementById(statusId).className = "text-red-400 mb-4 h-6";
+                    }
+                    return;
+                }
+                rawEvents.push({ attempt: attemptCounter, key: e.key, event: "keydown", timestamp: performance.now() });
+            });
+
+            inputEl.addEventListener('keyup', (e) => {
+                if (e.key === "Enter") return;
+                rawEvents.push({ attempt: attemptCounter, key: e.key, event: "keyup", timestamp: performance.now() });
+            });
+        }
+
+        attachListeners('enroll-input', true);
+        attachListeners('auth-input', false);
+
+        async function submitEnrollment() {
+            const btn = document.getElementById('enroll-btn');
+            btn.innerText = "Training Model...";
+            const payload = { events: rawEvents };
+            const response = await fetch('/api/enroll', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const result = await response.json();
+            if(result.status === "SUCCESS") {
+                btn.innerText = "Engine Trained Successfully!";
+                btn.classList.replace('bg-teal-600', 'bg-green-600');
+                rawEvents = [];
+                attemptCounter = 1;
+                setTimeout(() => showTab('auth'), 1500);
+            } else {
+                btn.innerText = "Error: " + result.message;
+                btn.classList.replace('bg-teal-600', 'bg-red-600');
+            }
+        }
+
+        async function submitAuthentication() {
+            const statusEl = document.getElementById('auth-status');
+            statusEl.innerText = "Verifying Rhythm...";
+            statusEl.className = "text-yellow-400 h-8";
+            const attemptEvents = rawEvents.filter(ev => ev.attempt === attemptCounter);
+            const payload = { events: attemptEvents };
+            const response = await fetch('/api/authenticate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const result = await response.json();
+            if(result.status === "ACCEPTED") {
+                statusEl.innerText = "✅ [ACCESS GRANTED] " + result.message;
+                statusEl.className = "text-green-400 h-8";
+                document.getElementById('auth-input').value = "";
+                attemptCounter++;
+            } else {
+                statusEl.innerText = "❌ [ACCESS DENIED] " + result.message;
+                statusEl.className = "text-red-400 h-8";
+                document.getElementById('auth-input').value = "";
+                rawEvents = rawEvents.filter(ev => ev.attempt !== attemptCounter);
+            }
+        }
+    </script>
+</body>
+</html>
