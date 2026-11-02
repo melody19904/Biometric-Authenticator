@@ -8,14 +8,12 @@
 void evaluate_attempt(const char* label, const float x[4]) {
     float trans_x[4] = {0.0f, 0.0f, 0.0f, 0.0f};
 
-    // 1. Matrix Transform: x' = x * PHI
     for (int col = 0; col < NUM_FEATURES; col++) {
         for (int row = 0; row < NUM_FEATURES; row++) {
             trans_x[col] += x[row] * PHI_MATRIX[row][col];
         }
     }
 
-    // 2. Model 1: Hybrid Mahalanobis-Manhattan 1-NN Distance
     float min_l1 = 1e9f;
     for (int i = 0; i < NUM_TEMPLATES; i++) {
         float dist = 0.0f;
@@ -26,7 +24,6 @@ void evaluate_attempt(const char* label, const float x[4]) {
     }
     float mu_1 = expf(-0.69314718f * (min_l1 / TAU_HYBRID));
 
-    // 3. Model 2: MMD Statistical Distance-to-Median
     float mmd_sum = 0.0f;
     for (int j = 0; j < NUM_FEATURES; j++) {
         mmd_sum += fabsf(x[j] - MEDIAN_VEC[j]) / STD_VEC[j];
@@ -34,7 +31,6 @@ void evaluate_attempt(const char* label, const float x[4]) {
     float d_mmd = mmd_sum / (float)NUM_FEATURES;
     float mu_2 = expf(-0.69314718f * (d_mmd / TAU_MMD));
 
-    // 4. Model 3: Cauchy Fuzzy Membership
     float cauchy_sum = 0.0f;
     for (int j = 0; j < NUM_FEATURES; j++) {
         float z = (x[j] - MEAN_VEC[j]) / (TAU_CAUCHY * STD_VEC[j]);
@@ -42,7 +38,6 @@ void evaluate_attempt(const char* label, const float x[4]) {
     }
     float mu_3 = cauchy_sum / (float)NUM_FEATURES;
 
-    // 5. Score-Level Fusion
     float fused = (mu_1 + mu_2 + mu_3) / 3.0f;
     const char* status = (fused >= FUSION_PASS_MARK) ? "ACCESS GRANTED (GENUINE)" : "ACCESS DENIED (IMPOSTER)";
 

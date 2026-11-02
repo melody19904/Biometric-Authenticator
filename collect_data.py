@@ -8,15 +8,13 @@ user32 = ctypes.windll.user32
 def capture_attempt(target=".tie5Roanl"):
     print(f"\nType '{target}' and press ENTER (Backspace discards attempt):")
     down_times, up_times, active_keys = [], [], {}
-    typed_chars = []
 
-    # Flush Enter key state
     while user32.GetAsyncKeyState(0x0D) & 0x8000:
         time.sleep(0.005)
 
     while True:
         now_ms = time.perf_counter() * 1000.0
-        if user32.GetAsyncKeyState(0x08) & 0x8000: # Backspace
+        if user32.GetAsyncKeyState(0x08) & 0x8000:
             print("  [!] Backspace detected - attempt discarded.")
             time.sleep(0.3)
             return None
@@ -24,7 +22,7 @@ def capture_attempt(target=".tie5Roanl"):
             break
 
         for vk in range(0x20, 0xDF):
-            if vk in (0x10, 0xA0, 0xA1, 0x14): # Ignore Shift/CapsLock modifiers
+            if vk in (0x10, 0xA0, 0xA1, 0x14):
                 continue
             is_down = bool(user32.GetAsyncKeyState(vk) & 0x8000)
             if is_down and vk not in active_keys:
