@@ -108,7 +108,7 @@ def process_biometric_data(filepath):
 # Execute the pipeline script
 if __name__ == "__main__":
     try:
-        matrix_output = process_biometric_data("raw_typing_data.json")
+        matrix_output = process_biometric_data("data-acquisition.json")
         print("\n--- Pipeline Success ---")
         print(f"Matrix Structural Shape: {matrix_output.shape} (Total Rows, Columns)")
         
@@ -119,4 +119,4 @@ if __name__ == "__main__":
         print(matrix_output)
 
     except FileNotFoundError:
-        print("Please ensure your dataset is named 'raw_typing_data.json' inside this directory.")
+        print("Please ensure your dataset is named 'data-acquisition.json' inside this directory.")
